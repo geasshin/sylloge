@@ -1,5 +1,9 @@
 # Consignes pour travailler sur Sylloge
 
+## État
+
+Application personnelle de bureau, macOS et Windows, sans site public ni serveur : les versions publiées passent par la release manuelle décrite plus bas. Les `node_modules` et la cible Rust ont été purgés le 3 décembre 2026 : prévoir `npm install` et une compilation avant de relancer.
+
 ## Références du projet
 
 Avant un changement qui touche au produit, consulter :
@@ -39,6 +43,18 @@ Les documents sous docs/archive et les anciens plans sous docs/plans sont histor
 - Cartes à partager : le logo de la carte est la tuile Σ de l'application (`src/assets/sylloge-mark.png`, tirée de l'icône), jamais l'ancien marque-page `logo-sylloge.png`. Deux formats seulement (standard 1 080 × 1 350, story 1 080 × 1 920) ; chaque destination impose le sien. Le presse-papiers n'accepte l'écriture que dans le geste du clic : `shareActions.ts` la demande tout de suite avec une promesse d'image, jamais après avoir attendu le dessin.
 - Exports vers un service tiers : un module de domaine par service (`letterboxdExport.ts`), sérialiseur CSV dédié (pas de préfixe de protection de tableur), colonnes tirées de la documentation officielle du service, bilan de ce qui n'est pas parti, tests rédigés avant le code.
 - Recettes navigateur : ne jamais remplacer une méthode d'un module importé par la recette (l'application peut en tenir un autre exemplaire après un rechargement à chaud : le module porte alors un `?t=…`) ; préférer un scénario du harnais. Ne dépendre d'aucun service externe (simuler les images par `page.route`) et retirer toute interception en sortie (`page.unroute`), sinon les recettes suivantes de la même session sont faussées.
+
+## Commandes
+
+Scripts déclarés dans `package.json`, non exécutés depuis la purge des `node_modules` du 3 décembre 2026 : faire `npm install` avant la première.
+
+| Besoin | Commande |
+|---|---|
+| Application avec rechargement | `npm run tauri:dev` |
+| Interface seule dans le navigateur | `npm run dev` |
+| Contrôles | `npm run typecheck`, `npm run verify` |
+| Build | `npm run build`, puis `npm run tauri:build` |
+| Traductions | `npm run test:i18n` |
 
 ## Changements et vérification
 
